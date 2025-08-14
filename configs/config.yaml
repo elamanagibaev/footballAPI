@@ -1,0 +1,12 @@
+port: "8080"
+
+db:
+  host: "localhost"
+  port: "5432"
+  user: "postgres"
+  password: "postgres"
+  name: "gofootball"
+
+api:
+  key: "c2d1282ee5msh6579939c77848bcp149088jsn1ab82eb80c35"
+  host: "api-football-v1.p.rapidapi.com"

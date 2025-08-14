@@ -1,0 +1,129 @@
+definitions:
+  model.Match:
+    properties:
+      away_team:
+        type: string
+      club_id:
+        type: integer
+      home_team:
+        type: string
+      id:
+        type: integer
+      match_date:
+        type: string
+      score:
+        type: string
+    type: object
+  model.Player:
+    properties:
+      age:
+        type: integer
+      club_id:
+        type: integer
+      id:
+        type: integer
+      name:
+        type: string
+      nationality:
+        type: string
+      position:
+        type: string
+    type: object
+info:
+  contact: {}
+paths:
+  /matches:
+    get:
+      description: Возвращает список матчей клуба. Можно фильтровать по типу (?type=next
+        или ?type=last).
+      parameters:
+      - description: ID клуба
+        in: query
+        name: club_id
+        required: true
+        type: integer
+      - description: Название клуба
+        in: query
+        name: club_name
+        required: true
+        type: string
+      - description: 'Тип матчей: next (следующие) или last (прошедшие)'
+        in: query
+        name: type
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Список матчей клуба
+          schema:
+            items:
+              $ref: '#/definitions/model.Match'
+            type: array
+        "400":
+          description: Неправильные параметры запроса
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "404":
+          description: Клуб не найден в БД
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: Ошибка сервера или API
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Получить список матчей клуба
+      tags:
+      - matches
+  /players:
+    get:
+      description: Возвращает список игроков. Если они есть в БД — берёт из БД, иначе
+        запрашивает через API и сохраняет.
+      parameters:
+      - description: ID клуба
+        in: query
+        name: club_id
+        required: true
+        type: integer
+      - description: Название клуба
+        in: query
+        name: club_name
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Список игроков клуба
+          schema:
+            items:
+              $ref: '#/definitions/model.Player'
+            type: array
+        "400":
+          description: Неправильные параметры запроса
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "404":
+          description: Клуб не найден в БД
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: Ошибка сервера или API
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Получить список игроков клуба
+      tags:
+      - players
+swagger: "2.0"
